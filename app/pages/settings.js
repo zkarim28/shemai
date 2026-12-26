@@ -4,6 +4,7 @@ import { goalOf } from '../lib/derive.js';
 import { todayKey } from '../lib/dates.js';
 import { PRESETS } from '../widgets/registry.js';
 import { presetLayout } from './today.js';
+import { isApp, UpdateSettings, exportFile, requestChange } from '../lib/desktop.js';
 
 export const THEMES = [{ id: 'dusk', name: 'Dusk' }, { id: 'midnight', name: 'Midnight' }, { id: 'forest', name: 'Forest' }, { id: 'sakura', name: 'Sakura' }, { id: 'milk', name: 'Warm milk' }, { id: 'sky', name: 'Sky' }];
 const COLLARS = [{ id: 'none', name: 'Nothing' }, { id: 'bow', name: 'Bow' }, { id: 'flower', name: 'Flower' }, { id: 'leaf', name: 'Leaf' }, { id: 'crown', name: 'Crown' }];
@@ -16,6 +17,7 @@ export function SettingsPage() {
   const goal = (key, step, unit, min, max) => html`<${Stepper} label=${unit} value=${goalOf(key, s)} step=${step} min=${min} max=${max} onChange=${(v) => patch({ [key]: v })}><span class="num" style="min-width:92px;text-align:center">${goalOf(key, s).toLocaleString()} ${unit}</span><//>`;
   const save = async () => {
     try {
+      if (isApp) return await exportFile();
       const blob = new Blob([JSON.stringify(await store.exportAll(), null, 2)], { type: 'application/json' });
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `Shemai ${todayKey()}.json` });
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
@@ -40,6 +42,8 @@ export function SettingsPage() {
       <${Row} label="Clock"><${Seg} label="Clock" value=${s.h24 ? '24' : '12'} onChange=${(v) => patch({ h24: v === '24' })} options=${[{ id: '12', name: '4 pm' }, { id: '24', name: '16:00' }]} /><//></section>
     <section class="card col"><h2>Your data</h2><p class="soft">Everything is saved as readable files in <b>${status.folder}</b>. Nothing is sent anywhere. Shemai keeps a copy from each of the last 14 days you used her.</p>
       <div class="row wrap"><${Btn} icon="folder-open" onClick=${() => store.revealFolder().catch((e) => toast(e.message))}>Open the folder<//><${Btn} icon="download" onClick=${save}>Export everything<//><${Btn} icon="upload" onClick=${() => picker.current.click()}>Import<//><input ref=${picker} type="file" accept="application/json,.json" hidden onChange=${read} /></div></section>
+    ${isApp && html`<${UpdateSettings} />`}
+    <section class="card col"><h2>Want something changed?</h2><p class="soft">Say what you’d like added or fixed. This opens a form on GitHub, where anyone can read it.</p><div><${Btn} icon="message-circle" onClick=${requestChange}>Request a change<//></div></section>
     <p class="small muted">Shemai ${status.version}. Icons by Lucide. Fonts are Fredoka and Figtree.</p>
   </div>
   ${pending && html`<${Modal} title="Replace everything?" onClose=${() => setPending(null)} foot=${html`<${Btn} onClick=${() => setPending(null)}>Cancel<//><${Btn} kind="primary" onClick=${() => store.importAll(pending).catch((e) => { setPending(null); toast(e.message); })}>Replace with import<//>`}><p>This export has ${Object.keys(pending.days ?? {}).length} days and ${pending.notes?.length ?? 0} notes. It will replace what’s in Shemai now. A full copy of what you have goes to the Backups folder first.</p><//>`}`;

@@ -1,13 +1,13 @@
 // The focus timer itself. It lives outside any widget, so it keeps going when you change
 // pages, reload, or remove the widget. Everything is worked out from saved times, never counted.
 import { useState, useEffect } from '../vendor/preact.js';
-import { store } from '../lib/store.js';
+import { store, uid } from '../lib/store.js';
 import { todayKey } from '../lib/dates.js';
 import { toast } from '../lib/ui.js';
 
 const KEY = 'shemai-focus', MIN = 60000;
 const listeners = new Set();
-const newId = () => crypto.randomUUID();
+const newId = uid;
 const tabId = (() => { try { const id = sessionStorage.getItem('shemai-tab') ?? newId(); sessionStorage.setItem('shemai-tab', id); return id; } catch { return newId(); } })();
 
 /** run: { id, kind: 'focus'|'break', total ms, endsAt|null, left ms when paused, date, tab, doneAt|null, logged } */

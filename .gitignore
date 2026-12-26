@@ -3,3 +3,6 @@ inspo/
 node_modules/
 .DS_Store
 *.log
+src-tauri/target/
+src-tauri/gen/
+*.key

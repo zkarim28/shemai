@@ -1,0 +1,21 @@
+{
+  "objects": ["settings", "layout"],
+  "files": {
+    "settings": "Settings/settings.json",
+    "layout": "Settings/dashboard.json",
+    "tasks": "Planner/tasks.json",
+    "events": "Planner/events.json",
+    "habits": "Habits/habits.json",
+    "challenges": "Habits/challenges.json",
+    "counters": "Habits/days-without.json",
+    "medals": "Habits/medals.json",
+    "goals": "Goals/goals.json",
+    "balance": "Goals/life-balance.json",
+    "checkins": "Goals/weekly-check-ins.json",
+    "people": "Life/people.json",
+    "books": "Life/books.json",
+    "money": "Life/money.json",
+    "lists": "Life/lists.json",
+    "countdowns": "Life/countdowns.json"
+  }
+}

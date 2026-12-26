@@ -3,8 +3,11 @@
 A small Node helper (`server/`) serves a page (`app/`) on this computer only and saves plain files to `~/Shemai`.
 There are no dependencies to install and no build step: the browser runs the files in `app/` as they are.
 
+The Mac app (`src-tauri/`, built with Tauri) shows the same `app/` files in its own window and answers the same `/api/` requests in Rust. Both sides share `server/files.json` and one folder format. `test/contract.test.mjs` sends identical requests to both and compares every answer and file, so change them together.
+
     app/main.js            navigation, save status
     app/lib/ui.js          html, hooks, shared controls (Frame, Btn, Modal, PawCheck, toast ...)
+    app/lib/desktop.js     Mac app only: updates, saving before quitting
     app/lib/store.js       the only place that reads or writes data
     app/lib/derive.js      shared maths: what's planned, streaks, progress
     app/lib/dates.js       day keys and time helpers
@@ -76,3 +79,14 @@ Personal targets live in settings: `goalOf('waterGoal' | 'sleepGoal' | 'stepGoal
 - Everything works by keyboard, icon-only buttons have a `label`, dragging always has a button alternative.
 - New CSS goes in your group's file with your group's class prefix. Use `@container widget (...)` for widget width changes.
 - Health features only record what someone enters. No diagnoses, targets for weight or calories, or medical claims.
+
+## Publishing a version
+
+    node scripts/version.mjs 1.2.0
+    git commit -am "Version 1.2.0" && git tag v1.2.0 && git push && git push --tags
+
+The tag starts `.github/workflows/release.yml`. It runs the tests, builds one app for Apple silicon and Intel, signs the update and publishes a release with `latest.json`. Installed copies read that file and show the Update button.
+
+Updates are signed with a private key that is not in this repository: GitHub holds it as the `TAURI_SIGNING_PRIVATE_KEY` secret and the owner keeps a backup. **If that key is lost, nobody who already has Shemai can be updated**, and they would have to download a new copy by hand.
+
+The page has no access to Tauri's own commands. Anything native goes through the short list in `src-tauri/src/app.rs`. The `harness` build feature is for testing the app from the inside and must never be used for a release.

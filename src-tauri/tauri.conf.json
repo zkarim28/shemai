@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Shemai",
+  "identifier": "io.github.zkarim28.shemai",
+  "build": { "frontendDist": "../app" },
+  "app": { "windows": [], "security": { "csp": null, "capabilities": [] } },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "category": "Productivity",
+    "copyright": "MIT License",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.png"],
+    "createUpdaterArtifacts": true,
+    "macOS": { "minimumSystemVersion": "14.0", "signingIdentity": "-" }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU5ODI5QUUzMjU2RjdFNzUKUldSMWZtOGw0NXFDNmZIWVc4eFoxd3AxM3RFYktMR1d1OGtSQjFDaGFidzgwbWRtUkRqSXJNUWUK",
+      "endpoints": ["https://github.com/zkarim28/shemai/releases/latest/download/latest.json"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+name: Request a change
+description: Ask for something new, or something that should work differently.
+body:
+  - type: textarea
+    attributes: { label: What would you like?, description: "Everyday words are perfect. This page is public, so leave out anything private." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: When would you use it? }

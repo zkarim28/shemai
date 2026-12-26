@@ -12,7 +12,8 @@ const NOTES = 'notes', STATUS = 'status', ALLDAYS = 'days';
 let notes = [];
 let status = { ready: false, online: true, saving: false, error: null, folder: '', version: '', problems: [] };
 
-export const uid = () => crypto.randomUUID();
+// randomUUID is missing on pages the browser doesn't call secure, which can include the Mac app.
+export const uid = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16));
 const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('shemai') : null;
 
@@ -103,6 +104,17 @@ export async function loadAll() {
   setStatus({ ready: true, online: true, folder: s.folder, version: s.version, problems: s.problems });
 }
 addEventListener('pagehide', () => { for (const [k, e] of entries) if (e.dirty) flush(k, { keepalive: true }); for (const id of [...noteTimers.keys()]) saveNote(id, { keepalive: true }); });
+/** Saves everything now, including text still being typed. True when it all reached the disk. */
+export async function flushAll(ms = 4000) {
+  dispatchEvent(new Event('shemai-commit'));
+  const waiting = () => [...entries].filter(([, e]) => e.dirty || e.saving), until = Date.now() + ms;
+  for (;;) {
+    await Promise.all([...waiting().map(([k]) => flush(k)), ...[...noteTimers.keys()].map((id) => saveNote(id))]);
+    if (!waiting().length && !noteTimers.size) return true;
+    if (Date.now() > until || status.error) return false;
+    await new Promise((r) => setTimeout(r, 60));
+  }
+}
 addEventListener('beforeunload', (ev) => { if (status.error && status.saving) ev.preventDefault(); });
 
 // ---------------------------------------------------------------- plain access

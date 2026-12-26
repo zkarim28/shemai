@@ -6,15 +6,21 @@ A cozy personal organizer for your Mac. Plan your day, look after your habits, t
 
 Everything stays on your computer. There is no account, no cloud and no AI.
 
-## Start it
+## Install
 
-1. Install [Node.js](https://nodejs.org) (the LTS version) if you don't have it.
-2. Download this project: **Code > Download ZIP**, then unzip it.
-3. Double-click **Start Shemai**. Your browser opens the organizer.
+You need a Mac with macOS 14 or newer.
 
-Keep the small window that appears open while you use Shemai. Close it to stop.
+1. Download the `.dmg` file from the [latest release](https://github.com/zkarim28/shemai/releases/latest).
+2. Open it and drag **Shemai** into **Applications**.
+3. Open Shemai from Applications. The first time, macOS will say it can't check the app, because Shemai isn't registered with Apple (that costs $99 a year). Click **Done**, open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
-If macOS blocks the file the first time, open System Settings > Privacy & Security, scroll down and choose **Open Anyway**. You can also open Terminal in the project folder and run `npm start`.
+You only do step 3 once.
+
+## Updating
+
+When there's a new version, an **Update** button appears in Shemai's sidebar. Click it and she downloads the update, restarts, and carries on where you were. You can also look yourself in Settings, or turn the automatic check off there.
+
+Checking for updates is the only time the app goes online. It asks GitHub for the newest version number and sends nothing about you. Every update is signed, and Shemai refuses one that isn't genuine.
 
 ## Where your things are saved
 
@@ -33,19 +39,19 @@ In a folder called `Shemai` in your home folder, as ordinary files you can open 
 
 To move to another Mac, copy that folder. Updating or deleting the app never touches it.
 
-## Updating
-
-For now, download the project again and replace the old copy. Your data lives in its own folder, so it stays put. A one-click update is planned with the Mac app.
-
 ## Ask for a change
 
-Open an issue on this repository and describe what you'd like.
+Click **Request a change** in Settings, or [open a request here](https://github.com/zkarim28/shemai/issues/new/choose).
+
+## Use it in a browser instead
+
+With [Node.js](https://nodejs.org) installed, download the code and double-click **Start Shemai**. It uses the same folder as the app, so you can switch between them. Browser copies don't update themselves.
 
 ## For developers
 
-No build step and no packages to install. `npm run dev` starts the server, `npm test` runs the tests. Set `SHEMAI_DIR` to use a different data folder while testing. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how to add a widget.
+`npm run dev` serves the page with no build step, and `npm test` runs the tests. Set `SHEMAI_DIR` to use a different data folder while testing. To build the Mac app you need [Rust](https://rustup.rs): run `npm install`, then `npm run app`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together and how to publish a version.
 
-Built with Preact, htm, Lucide icons, and the Fredoka and Figtree typefaces. Their licenses are in [THIRD_PARTY.md](THIRD_PARTY.md).
+Built with Tauri, Preact, htm, Lucide icons, and the Fredoka and Figtree typefaces. Their licenses are in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## License
 

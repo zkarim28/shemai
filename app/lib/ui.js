@@ -72,7 +72,7 @@ export function SavedText({ value = '', onSave, multiline, delay = 500, ...p }) 
   const pending = useRef(false);
   const commit = () => { clearTimeout(timer.current); if (pending.current) { pending.current = false; save.current(latest.current); } };
   useEffect(() => { if (!pending.current) { latest.current = value; set(value); } }, [value]);
-  useEffect(() => { addEventListener('pagehide', commit, true); return () => { removeEventListener('pagehide', commit, true); commit(); }; }, []);
+  useEffect(() => { addEventListener('pagehide', commit, true); addEventListener('shemai-commit', commit); return () => { removeEventListener('pagehide', commit, true); removeEventListener('shemai-commit', commit); commit(); }; }, []);
   const props = { class: 'input', value: text, onInput: (e) => { latest.current = e.target.value; set(e.target.value); pending.current = true; clearTimeout(timer.current); timer.current = setTimeout(commit, delay); }, onBlur: commit, ...p };
   return multiline ? html`<textarea ...${props} />` : html`<input ...${props} />`;
 }

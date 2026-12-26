@@ -51,6 +51,10 @@ test('notes keep their text, rename with their title, and go to Trash', async ()
   assert.equal((await s.load()).notes.length, 0);
   assert.equal((await fs.readdir(path.join(s.root, 'Trash'))).length, 1);
 });
+test('changing only the capitals or accents in a title never loses the note', async () => {
+  const s = await fresh(), id = 'note-0003';
+  for (const title of ['Recipe', 'recipe', 'RECIPE', 'Cafe\u0301', 'Caf\u00e9', 'caf\u00e9']) { await s.saveNote(id, { title, body: 'keep me' }); const { notes } = await s.load(); assert.equal(notes.length, 1, title); assert.equal(notes[0].title, title); assert.equal(notes[0].body, 'keep me'); }
+});
 test('export then import restores everything and keeps a copy first', async () => {
   const a = await fresh(), b = await fresh();
   await a.saveDoc('goals', 0, [{ id: 'g' }]); await a.saveDay('2026-01-02', 0, { mood: 4 }); await a.saveNote('note-0002', { title: 'N', body: 'b' });

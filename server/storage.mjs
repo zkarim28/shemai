@@ -5,27 +5,12 @@ import { randomUUID } from 'node:crypto';
 
 export const FORMAT = 1;
 
-// Each document name maps to one file. Anything not listed here is refused.
-export const DOCS = {
-  settings: 'Settings/settings.json',
-  layout: 'Settings/dashboard.json',
-  tasks: 'Planner/tasks.json',
-  events: 'Planner/events.json',
-  habits: 'Habits/habits.json',
-  challenges: 'Habits/challenges.json',
-  counters: 'Habits/days-without.json',
-  medals: 'Habits/medals.json',
-  goals: 'Goals/goals.json',
-  balance: 'Goals/life-balance.json',
-  checkins: 'Goals/weekly-check-ins.json',
-  people: 'Life/people.json',
-  books: 'Life/books.json',
-  money: 'Life/money.json',
-  lists: 'Life/lists.json',
-  countdowns: 'Life/countdowns.json',
-};
-// These hold one object; every other document holds a list of records.
-export const OBJECT_DOCS = new Set(['settings', 'layout']);
+// Each document name maps to one file; anything not listed is refused.
+// The Mac app (src-tauri/src/storage.rs) reads this same list.
+const map = JSON.parse(await fs.readFile(new URL('./files.json', import.meta.url), 'utf8'));
+export const DOCS = map.files;
+/** These hold one object; every other document holds a list of records. */
+export const OBJECT_DOCS = new Set(map.objects);
 
 const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const ID = /^[A-Za-z0-9-]{8,64}$/;
@@ -181,7 +166,11 @@ export class Storage {
       const clean = { ...note, id, title: (note.title ?? '').slice(0, 300) };
       const file = path.join(this.root, 'Notes', noteFileName(clean));
       await this.#write(file, formatNote(clean));
-      if (old && old.file !== file) await fs.rm(old.file, { force: true });
+      if (old && old.file !== file) {
+        // On a Mac “Recipe” and “recipe” are the same file, so check before removing the old name.
+        const [was, now] = await Promise.all([old.file, file].map((f) => fs.stat(f).catch(() => null)));
+        if (was && was.ino !== now?.ino) await fs.rm(old.file, { force: true });
+      }
       return { ok: true };
     });
   }
@@ -246,8 +235,9 @@ export class Storage {
 }
 
 const noteFileName = (n) => {
-  const title = String(n.title || 'Untitled').normalize('NFC').replace(/[\/\\:*?"<>|\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').replace(/^[. ]+/, '').trim().slice(0, 60) || 'Untitled';
-  return `${title} (${n.id.slice(0, 8)}).md`;
+  const title = String(n.title || 'Untitled').normalize('NFC').replace(/[\/\\:*?"<>|\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').replace(/^[. ]+/, '').trim();
+  const short = [...title].slice(0, 60).join('').trim() || 'Untitled'; // by character, so an emoji is never cut in half
+  return `${short} (${n.id.slice(0, 8)}).md`;
 };
 const formatNote = ({ body, file, ...meta }) =>
   `---\n${Object.entries(meta).filter(([k, v]) => v !== undefined && /^[A-Za-z]+$/.test(k)).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${body}`;

@@ -1,6 +1,6 @@
 {
   "name": "shemai",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A cozy, local-first personal organizer. Everything stays on your computer.",
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,14 @@
   "scripts": {
     "start": "node server/server.mjs --open",
     "dev": "node server/server.mjs",
-    "test": "node --test"
+    "test": "node --test --test-timeout=60000",
+    "app": "tauri build --bundles app",
+    "app:dev": "tauri dev"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
 }
