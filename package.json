@@ -1,0 +1,13 @@
+{
+  "name": "shemai",
+  "version": "0.1.0",
+  "description": "A cozy, local-first personal organizer. Everything stays on your computer.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.mjs --open",
+    "dev": "node server/server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

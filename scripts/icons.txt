@@ -1,0 +1,12 @@
+cat paw-print sun sunrise sunset moon moon-star star sparkles sparkle cloud cloud-sun cloud-rain cloud-lightning rainbow snowflake wind leaf sprout flower flower-2 trees clover
+calendar calendar-days calendar-check calendar-plus calendar-heart clock alarm-clock timer hourglass history repeat
+check check-check circle circle-check circle-dot square square-check plus minus x pencil trash-2 undo-2 redo-2 copy search settings settings-2 sliders-horizontal grip-vertical grip ellipsis ellipsis-vertical chevron-left chevron-right chevron-down chevron-up arrow-up arrow-right arrow-left arrow-down arrow-up-right move maximize-2 minimize-2 expand eye eye-off lock info circle-help triangle-alert external-link
+house layout-dashboard layout-grid list list-checks list-todo list-plus notebook notebook-pen notebook-text sticky-note pin pin-off file-text file-plus book book-open book-open-text bookmark library quote pen-line type bold italic heading hash tag folder folder-open archive inbox
+target goal flag trophy medal award crown flame zap trending-up trending-down activity chart-line chart-column chart-pie gauge
+droplet droplets glass-water cup-soda coffee wine wine-off beer-off cigarette-off candy candy-off smartphone smartphone-nfc utensils salad apple carrot cherry cookie soup egg-fried sandwich pizza fish milk pill tablets
+bed bed-single dumbbell bike footprints person-standing waves heart heart-pulse heart-handshake hand-heart smile meh frown laugh angry annoyed brain battery battery-low battery-medium battery-full battery-warning
+users user user-round user-plus baby phone message-circle mail gift cake party-popper
+wallet piggy-bank coins dollar-sign banknote receipt shopping-cart shopping-basket shopping-bag credit-card
+briefcase graduation-cap palette brush music headphones camera gamepad-2 plane map map-pin compass mountain tent globe car train-front dog bird
+play pause square-play skip-forward rotate-ccw rotate-cw volume-2 volume-x bell bell-off
+download upload hard-drive save power refresh-cw link image shirt scissors lightbulb rocket puzzle dice-5 shield shield-check ban life-buoy hand scale stethoscope cannabis-off languages code laptop monitor wrench hammer bath shower-head toothbrush lamp armchair key umbrella thermometer

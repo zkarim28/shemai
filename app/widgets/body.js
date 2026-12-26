@@ -1,0 +1,10 @@
+import water from './body-water.js';
+import sleep from './body-sleep.js';
+import lists from './body-lists.js';
+import steps from './body-steps.js';
+import workout from './body-workout.js';
+import breathe from './body-breathe.js';
+import counters from './body-counters.js';
+import cycle from './body-cycle.js';
+const [meals, vitamins, selfcare] = lists;
+export default [water, sleep, meals, steps, workout, breathe, vitamins, selfcare, counters, cycle];
