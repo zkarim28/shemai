@@ -46,3 +46,7 @@ Open an issue on this repository and describe what you'd like.
 No build step and no packages to install. `npm run dev` starts the server, `npm test` runs the tests. Set `SHEMAI_DIR` to use a different data folder while testing. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how to add a widget.
 
 Built with Preact, htm, Lucide icons, and the Fredoka and Figtree typefaces. Their licenses are in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## License
+
+Shemai is open source under the [MIT License](LICENSE). The bundled fonts, icons and libraries keep their own licenses.

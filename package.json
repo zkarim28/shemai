@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "A cozy, local-first personal organizer. Everything stays on your computer.",
   "type": "module",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "node server/server.mjs --open",
