@@ -1,4 +1,4 @@
-use crate::{api, storage::Storage, update};
+use crate::{api, installer, storage::Storage, update};
 use serde_json::{json, Value};
 use std::{path::PathBuf, process::Command, sync::{atomic::{AtomicBool, Ordering}, Mutex}, time::Duration};
 use tauri::{
@@ -75,6 +75,8 @@ fn app_call(app: &AppHandle, method: &str, call: &str, body: &[u8]) -> (u16, Val
         ("GET", "update") => (200, app.state::<update::Updates>().status()),
         ("POST", "update/check") => { update::check(app); (200, app.state::<update::Updates>().status()) }
         ("POST", "update/install") => { update::install(app); (200, app.state::<update::Updates>().status()) }
+        ("GET", "installer") => (200, json!({ "found": installer::found() })),
+        ("POST", "installer/clean-up") => match installer::clean_up() { Ok(()) => ok, Err(e) => (500, json!({ "error": e })) },
         ("POST", "reveal") => { let _ = Command::new("/usr/bin/open").arg(data_folder(app)).spawn(); ok }
         ("POST", "request-change") => { if let Ok(u) = ISSUES.parse() { open_outside(&u) } ok }
         ("POST", "window") => {

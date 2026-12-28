@@ -1,6 +1,6 @@
 [package]
 name = "shemai"
-version = "1.0.2"
+version = "1.0.3"
 description = "A cozy personal organizer that keeps everything on your Mac"
 license = "MIT"
 edition = "2021"
@@ -22,6 +22,8 @@ tauri-plugin-window-state = "2"
 serde_json = { version = "1", features = ["preserve_order"] }
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 unicode-normalization = "0.1"
+plist = "1"
+objc2-foundation = { version = "0.3", features = ["NSFileManager", "NSString", "NSURL", "NSError"] }
 
 [features]
 # Test-only: runs a script inside the app and writes what it reports to a file. Never in releases.

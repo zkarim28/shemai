@@ -88,7 +88,7 @@ pub fn install(app: &AppHandle) {
 }
 
 /// macOS runs a freshly downloaded app from a read-only place until it is moved.
-fn cannot_replace() -> Option<&'static str> {
+pub fn cannot_replace() -> Option<&'static str> {
     let exe = std::env::current_exe().ok()?;
     let exe = exe.to_string_lossy();
     (exe.contains("/AppTranslocation/") || exe.starts_with("/Volumes/")).then_some("Quit Shemai, drag it into your Applications folder, open it from there, and then update.")

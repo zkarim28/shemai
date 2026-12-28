@@ -51,6 +51,18 @@ export function UpdateButton() {
   if (u.phase === 'failed' && u.version) return html`<span role="alert">${u.error}</span><${Btn} small icon="rotate-cw" onClick=${installUpdate}>Try again<//>`;
   return null;
 }
+/** While the disk Shemai was installed from is still open: eject it and put its file in the Trash. */
+export function InstallerCleanup() {
+  const [phase, setPhase] = useState('');
+  useEffect(() => { if (isApp) ask('installer').then((r) => r.found && setPhase('ask')).catch(console.error); }, []);
+  const clean = async () => {
+    setPhase('busy');
+    try { await ask('installer/clean-up', {}); toast('Installer cleaned up'); } catch (e) { toast(e.message, { ms: 9000 }); }
+    setPhase((await ask('installer').catch(() => ({}))).found ? 'ask' : '');
+  };
+  return phase && html`<section class="tidy" aria-label="Clean up the installer"><${Icon} name="hard-drive" /><span class="grow"><b>You don’t need the installer anymore.</b> Updates arrive right here.</span>
+    <div class="row"><${Btn} kind="primary" small disabled=${phase === 'busy'} onClick=${clean}>${phase === 'busy' ? 'Cleaning up…' : 'Clean up installer'}<//><${Btn} small disabled=${phase === 'busy'} onClick=${() => setPhase('')}>Not now<//></div></section>`;
+}
 export function UpdateSettings() {
   const u = useUpdate(), { version } = useStatus(), [s, patch] = useObject('settings');
   useEffect(() => { const show = () => location.hash.endsWith('/updates') && setTimeout(() => document.getElementById('updates')?.scrollIntoView({ block: 'center' }), 30); show(); addEventListener('hashchange', show); return () => removeEventListener('hashchange', show); }, []);

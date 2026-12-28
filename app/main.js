@@ -7,7 +7,7 @@ import { HabitsPage } from './pages/habits.js';
 import { GoalsPage } from './pages/goals.js';
 import { SettingsPage, Welcome } from './pages/settings.js';
 import { MedalWatcher } from './lib/medals.js';
-import { UpdateButton, startDesktop, matchWindow } from './lib/desktop.js';
+import { UpdateButton, InstallerCleanup, startDesktop, matchWindow } from './lib/desktop.js';
 
 const PAGES = [
   { id: 'today', name: 'Today', icon: 'sun', view: Dashboard },
@@ -41,6 +41,7 @@ function App() {
     <main class="main">
       ${status.error && html`<div class="banner" role="alert"><${Icon} name="triangle-alert" /><span>${status.online ? `${status.error} Your changes are still here and Shemai will keep trying.` : 'Shemai’s helper has stopped, so changes aren’t being saved. Double-click “Start Shemai” again and keep this tab open.'}</span></div>`}
       ${status.problems.map((p) => html`<div class="banner" role="alert"><${Icon} name="info" /><span>${p}</span></div>`)}
+      <${InstallerCleanup} />
       <${Guard} key=${cur.id}><${cur.view} /><//>
     </main><${Toasts} /><${MedalWatcher} /></div>`;
 }
