@@ -33,3 +33,13 @@ jobs:
           releaseName: Shemai ${{ github.ref_name }}
           releaseBody: See the README for how to install. If you already have Shemai, click Update inside the app.
           args: --target universal-apple-darwin
+          releaseDraft: true
+      # The website links to releases/latest/download/Shemai.dmg, so every release needs a file with that exact name.
+      # The release stays a draft until it has one, so the link never breaks.
+      - name: Add Shemai.dmg, then make the release public
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/Shemai_*_universal.dmg Shemai.dmg
+          gh release upload "$GITHUB_REF_NAME" Shemai.dmg --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
