@@ -6,7 +6,7 @@ use tauri::{
     menu::{AboutMetadata, Menu, MenuItem, PredefinedMenuItem, Submenu},
     webview::NewWindowResponse,
     window::Color,
-    AppHandle, Manager, Theme, TitleBarStyle, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent,
+    AppHandle, Manager, Theme, TitleBarStyle, Url, WebviewUrl, WebviewWindowBuilder, RunEvent, WindowEvent,
 };
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 
@@ -27,6 +27,19 @@ fn open_outside(url: &Url) {
     if matches!(url.scheme(), "http" | "https" | "mailto") {
         let _ = Command::new("/usr/bin/open").arg(url.as_str()).spawn();
     }
+}
+
+/// After an update the new copy is started directly, and macOS leaves it behind the other windows. A window
+/// can't bring itself forward (`set_focus` does nothing here), but opening the app again does.
+fn come_forward(app: AppHandle) {
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(600));
+        if app.get_webview_window("main").is_some_and(|w| w.is_focused().unwrap_or(true)) { return }
+        let Ok(exe) = std::env::current_exe() else { return };
+        if let Some(bundle) = exe.ancestors().find(|p| p.extension().is_some_and(|x| x == "app")) {
+            let _ = Command::new("/usr/bin/open").arg(bundle).spawn();
+        }
+    });
 }
 
 fn reply(status: u16, kind: &str, body: Vec<u8>) -> Response<Vec<u8>> {
@@ -179,5 +192,5 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("Shemai could not start");
     // Quitting from the Dock or logging out ends the app without asking, but typing is saved within a second anyway.
-    app.run(|_, _| {});
+    app.run(|app, e| if let RunEvent::Ready = e { come_forward(app.clone()) });
 }
