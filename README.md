@@ -15,8 +15,9 @@ You need a Mac with macOS 14 or newer.
 1. Download [Shemai.dmg](https://github.com/zkarim28/shemai/releases/latest/download/Shemai.dmg). This link always gives the newest version.
 2. Open it and drag **Shemai** into **Applications**.
 3. Open Shemai from Applications. The first time, macOS will say it can't check the app, because Shemai isn't registered with Apple (that costs $99 a year). Click **Done** (not **Move to Trash**), open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. Click **Open Anyway** again, then use Touch ID or your password.
+4. Clean up: in Finder, click the eject button next to the **Shemai** disk, then move `Shemai.dmg` from Downloads to the Trash. Shemai doesn't need it again, even for updates.
 
-You only do step 3 once.
+You only do this once.
 
 ## Updating
 
