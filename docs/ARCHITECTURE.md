@@ -85,7 +85,7 @@ Personal targets live in settings: `goalOf('waterGoal' | 'sleepGoal' | 'stepGoal
     node scripts/version.mjs 1.2.0
     git commit -am "Version 1.2.0" && git tag v1.2.0 && git push && git push --tags
 
-The tag starts `.github/workflows/release.yml`. It runs the tests, builds one app for Apple silicon and Intel, signs the update and publishes a release with `latest.json` and `Shemai.dmg`, the file the website links to. The release stays a hidden draft until both are attached. Installed copies read that file and show the Update button.
+The tag starts `.github/workflows/release.yml`. It runs the tests, builds one app for Apple silicon and Intel, signs the update and publishes a release with `latest.json` and `Shemai.dmg`, the file the website links to. The release stays a hidden draft until both are attached. Installed copies read `latest.json` and show the Update button.
 
 Updates are signed with a private key that is not in this repository: GitHub holds it as the `TAURI_SIGNING_PRIVATE_KEY` secret and the owner keeps a backup. **If that key is lost, nobody who already has Shemai can be updated**, and they would have to download a new copy by hand.
 
