@@ -1,6 +1,6 @@
 [package]
 name = "shemai"
-version = "1.0.3"
+version = "1.0.4"
 description = "A cozy personal organizer that keeps everything on your Mac"
 license = "MIT"
 edition = "2021"

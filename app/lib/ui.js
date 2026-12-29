@@ -1,6 +1,7 @@
 // Shared building blocks. Import html and hooks from here too.
 import { html, h, render, Component, createContext, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, useContext, useReducer, useErrorBoundary } from '../vendor/preact.js';
 import ICONS from './icons.js';
+import { burst } from './bounce.js';
 import { CatFace, CatSit, CatSleep, Paw } from '../art/cat.js';
 export { html, h, render, Component, createContext, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, useContext, useReducer, useErrorBoundary, CatFace, CatSit, CatSleep, Paw };
 
@@ -19,7 +20,7 @@ export const Chip = ({ on, icon, children, ...p }) => (p.onClick ? html`<button 
 export const Seg = ({ options, value, onChange, label }) => html`<div class="seg" role="group" aria-label=${label}>${options.map((o) => html`<button type="button" key=${o.id} aria-pressed=${o.id === value} onClick=${() => onChange(o.id)}>${o.name}</button>`)}</div>`;
 export const Switch = ({ on, onChange, label }) => html`<button type="button" class="switch" role="switch" aria-checked=${!!on} aria-label=${label} onClick=${() => onChange(!on)} />`;
 /** The paw-print tick used for everything completable. */
-export const PawCheck = ({ done, onToggle, label }) => html`<button type="button" class="pawcheck" role="checkbox" aria-checked=${!!done} aria-label=${label} onClick=${(e) => { e.stopPropagation(); onToggle(!done); }}><${Paw} size=${15} /></button>`;
+export const PawCheck = ({ done, onToggle, label }) => html`<button type="button" class="pawcheck" role="checkbox" aria-checked=${!!done} aria-label=${label} onClick=${(e) => { e.stopPropagation(); if (!done) burst(e.currentTarget); onToggle(!done); }}><${Paw} size=${15} /></button>`;
 export const Field = ({ label, children }) => html`<label class="field"><span>${label}</span>${children}</label>`;
 export const Bar = ({ value, color }) => html`<div class="bar"><i style=${`width:${Math.max(0, Math.min(1, value || 0)) * 100}%;${color ? `background:${color}` : ''}`} /></div>`;
 export const Pips = ({ value, total, color }) => html`<div class="pips">${Array.from({ length: Math.min(total, 24) }, (_, i) => html`<i class=${i < value ? 'on' : ''} style=${i < value && color ? `background:${color}` : ''} />`)}</div>`;

@@ -7,12 +7,15 @@ The Mac app (`src-tauri/`, built with Tauri) shows the same `app/` files in its 
 
     app/main.js            navigation, save status
     app/lib/ui.js          html, hooks, shared controls (Frame, Btn, Modal, PawCheck, toast ...)
+    app/lib/tiles.js       picking up, carrying and dropping dashboard tiles (springs)
+    app/lib/bounce.js      squishy buttons, puffs, sparkles, and whether to animate at all
     app/lib/desktop.js     Mac app only: updates, saving before quitting
     app/lib/store.js       the only place that reads or writes data
     app/lib/derive.js      shared maths: what's planned, streaks, progress
     app/lib/dates.js       day keys and time helpers
     app/art/cat.js         Shemai, drawn in SVG
     app/css/base.css       themes (colour variables) and controls
+    app/css/play.css       the bubbly layer: hover, press, page and dialog motion
     app/widgets/*.js       dashboard widgets, one file per group
     app/pages/*.js         full pages
 
@@ -76,6 +79,7 @@ Personal targets live in settings: `goalOf('waterGoal' | 'sleepGoal' | 'stepGoal
 - Headings and numbers use `var(--display)`; `.big` is for the one number that matters. Sizes come from the shared classes. Nothing below .75rem.
 - Shemai is the personality: paws, naps, fish, yarn, bells. Put one charming idea in a widget, not five, and keep the rest calm.
 - Plain, warm, short words. Sentence case. Buttons say what they do. Never scold: a missed day is fine. No exclamation marks, no emoji, no em dashes.
+- Motion is bouncy but short. Put it under `[data-motion='lively']` in CSS and check `isCalm()` in scripts: people can turn it off, and by default Shemai follows the Mac's Reduce Motion setting. Moving parts use `scale`, `rotate` and `translate`, because `transform` on a tile belongs to `tiles.js`.
 - Everything works by keyboard, icon-only buttons have a `label`, dragging always has a button alternative.
 - New CSS goes in your group's file with your group's class prefix. Use `@container widget (...)` for widget width changes.
 - Health features only record what someone enters. No diagnoses, targets for weight or calories, or medical claims.

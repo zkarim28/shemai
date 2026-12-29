@@ -1,0 +1,46 @@
+/* The bubbly layer. Loaded last. Everything that moves is off when data-motion is calm. */
+html { overflow-x: clip; } /* a tile bouncing past the edge shouldn't make the page scroll sideways */
+.board { position: relative; } .board-air { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.bit { border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 90; }
+.ghost { margin: 0; }
+
+/* customizing */
+.editing .widget { outline: 0; box-shadow: var(--shadow), 0 0 0 2px var(--line); }
+.w-edit { user-select: none; -webkit-user-select: none; } .w-edit .tools { transition: opacity .15s; }
+.widget[data-air], .widget[data-moving] { background: linear-gradient(var(--surface), var(--surface)), var(--solid); }
+.widget[data-air] { z-index: 6; box-shadow: 0 34px 60px -12px #0007, 0 12px 22px -8px #0004, 0 0 0 3px var(--accent); transition: box-shadow .22s var(--ease), background .2s; }
+.widget[data-air='falling'] { box-shadow: 0 6px 14px #0003, 0 0 0 3px var(--accent); }
+.widget[data-air] .w-in { opacity: 1; } .editing .w-in { transition: opacity .2s; } .editing .widget[data-air] .w-head { visibility: visible; } .widget[data-air] .tools { opacity: 0; }
+.slot { position: absolute; display: grid; place-items: center; border-radius: var(--r-lg); border: 3px dashed var(--accent); background: var(--accent-soft); color: var(--accent); pointer-events: none; } .slot svg { width: 44px; height: 44px; opacity: .55; }
+.carrying, .carrying * { cursor: grabbing !important; }
+
+/* the pill behind the current page */
+.side-in { position: relative; } .nav { position: relative; z-index: 1; } .nav-pill { position: absolute; left: 0; top: 0; border-radius: 99px; background: var(--accent); }
+.nav-pill ~ .nav[aria-current] { background: none; } @media (max-width: 860px) { .nav-pill { border-radius: 16px; } }
+
+[data-motion='lively'] {
+  --boing: cubic-bezier(.34, 1.85, .6, 1);
+  & .slot { transition: left .32s var(--spring), top .32s var(--spring), width .32s var(--spring), height .32s var(--spring); animation: slot-in .3s var(--spring); } & .slot svg { animation: slot-paw 1.1s ease-in-out infinite; }
+  & .editing .widget:not([data-air]) { animation: wobble 1.5s ease-in-out infinite; } & .editing .widget:nth-child(3n) { animation-duration: 1.72s; animation-delay: -.6s; } & .editing .widget:nth-child(3n + 1) { animation-duration: 1.61s; animation-delay: -1.1s; animation-direction: reverse; }
+  & .editing .widget { transition: scale .3s var(--boing), box-shadow .25s; } & .editing .widget:not([data-air]):hover { scale: 1.018; }
+  & .w-edit .tools { animation: pop .34s var(--boing) backwards; }
+
+  & .btn, & .chip, & .iconbtn, & .days button, & .seg button, & .tools button, & .swatch, & .gallery button, & .pawcheck { transition: scale .32s var(--boing), background .2s, color .2s, border-color .2s; }
+  & .btn:hover:not(:disabled) { scale: 1.045; } & .iconbtn:hover:not(:disabled), & .tools button:hover { scale: 1.13; } & button.chip:hover, & .days button:hover { scale: 1.07; } & .pawcheck:hover { scale: 1.16; } & .gallery button:hover, & .swatch:hover { scale: 1.025; }
+  & .btn:hover:not(:disabled) .icon, & .gallery button:hover .icon, & .nav:hover .icon, & .widget:hover .w-head > .icon, & .brand:hover .cat { animation: wiggle .55s ease-in-out; }
+  & .days button[aria-pressed='true'], & .seg button[aria-pressed='true'], & .tools button[aria-pressed='true'] { animation: pop .36s var(--boing); }
+  & .nav-pill { transition: transform .46s cubic-bezier(.3, 1.45, .5, 1), width .3s var(--ease), height .3s var(--ease); } & .nav[aria-current] .icon { animation: hop .5s var(--ease); }
+  & .switch:active::after { width: 25px; } & .switch[aria-checked='true']:active::after { transform: translateX(13px); } & .switch::after { transition: transform .4s var(--boing), width .2s var(--ease); }
+  & .bar i { transition-timing-function: cubic-bezier(.3, 1.35, .5, 1); }
+
+  & .main > :not(.board, .tidy, .banner) { animation: page-in .46s var(--spring) backwards; } & .main > :nth-child(2) { animation-delay: .04s; } & .main > :nth-child(n + 3) { animation-delay: .08s; }
+  & dialog.modal[open]:not(.full) { animation: modal-in .42s var(--spring); } & .toast { animation: toast-in .5s var(--boing); }
+}
+@keyframes wobble { 0%, 100% { rotate: -.35deg; } 50% { rotate: .35deg; } }
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 20% { rotate: -15deg; } 45% { rotate: 12deg; } 70% { rotate: -6deg; } }
+@keyframes hop { 30% { transform: translateY(-5px) scale(.94, 1.1); } 65% { transform: translateY(0) scale(1.14, .88); } }
+@keyframes pop { from { scale: .8; } }
+@keyframes slot-in { from { scale: .9; opacity: 0; } } @keyframes slot-paw { 50% { scale: 1.14; } }
+@keyframes page-in { from { opacity: 0; translate: 0 16px; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(26px) scale(.9); } } @keyframes toast-in { from { opacity: 0; transform: translateY(40px) scale(.7); } }
+.still { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: -4px 0 16px; color: var(--ink-2); }

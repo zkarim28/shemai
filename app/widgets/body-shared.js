@@ -8,7 +8,7 @@ export const duration = (min) => { const h = Math.floor(min / 60), m = Math.roun
 /** The same, with small unit letters, for big numbers. */
 export const BigTime = ({ minutes }) => html`<span class="big bd-time">${Math.floor(minutes / 60)}<small>h</small>${minutes % 60 > 0 && html` ${minutes % 60}<small>m</small>`}</span>`;
 export const plural = (n, one, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
-export const isCalm = () => document.documentElement.dataset.motion === 'calm' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+export { isCalm } from '../lib/bounce.js';
 
 /** Understands "22:45", "1045pm", "7", "7.30 am". Returns HH:MM or null. */
 export function parseTime(text) {

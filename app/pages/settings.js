@@ -1,9 +1,10 @@
-import { html, useState, useRef, Btn, Seg, Switch, Field, SavedText, Stepper, Modal, CatFace, CatSit, Icon, toast, onEnter } from '../lib/ui.js';
+import { html, useState, useRef, Btn, Seg, Field, SavedText, Stepper, Modal, CatFace, CatSit, Icon, toast, onEnter } from '../lib/ui.js';
 import { useObject, useStatus, store } from '../lib/store.js';
 import { goalOf } from '../lib/derive.js';
 import { todayKey } from '../lib/dates.js';
 import { PRESETS } from '../widgets/registry.js';
 import { presetLayout } from './today.js';
+import { macWantsCalm } from '../lib/bounce.js';
 import { isApp, UpdateSettings, exportFile, requestChange } from '../lib/desktop.js';
 
 export const THEMES = [{ id: 'dusk', name: 'Dusk' }, { id: 'midnight', name: 'Midnight' }, { id: 'forest', name: 'Forest' }, { id: 'sakura', name: 'Sakura' }, { id: 'milk', name: 'Warm milk' }, { id: 'sky', name: 'Sky' }];
@@ -34,7 +35,7 @@ export function SettingsPage() {
       <${Row} label="Cards"><${Seg} label="Cards" value=${s.cards ?? 'glass'} onChange=${(cards) => patch({ cards })} options=${[{ id: 'glass', name: 'Glass' }, { id: 'solid', name: 'Solid' }, { id: 'outline', name: 'Outline' }]} /><//>
       <${Row} label="Corners"><${Seg} label="Corners" value=${s.corners ?? 'round'} onChange=${(corners) => patch({ corners })} options=${[{ id: 'round', name: 'Round' }, { id: 'soft', name: 'Subtle' }]} /><//>
       <${Row} label="Text size"><${Seg} label="Text size" value=${s.text ?? 'normal'} onChange=${(text) => patch({ text })} options=${[{ id: 'normal', name: 'Normal' }, { id: 'large', name: 'Large' }]} /><//>
-      <${Row} label="Animation" hint="Shemai blinks and flicks her tail."><${Switch} label="Animation" on=${s.motion !== 'calm'} onChange=${(v) => patch({ motion: v ? 'lively' : 'calm' })} /><//></section>
+      <${Row} label="Animation" hint=${!s.motion && macWantsCalm() ? 'Your Mac has Reduce Motion on, so Shemai keeps still. Choose Bouncy to change that here only.' : 'Shemai blinks, buttons squish and tiles bounce.'}><${Seg} label="Animation" value=${s.motion ?? 'mac'} onChange=${(v) => patch({ motion: v === 'mac' ? null : v })} options=${[{ id: 'mac', name: 'Match Mac' }, { id: 'lively', name: 'Bouncy' }, { id: 'calm', name: 'Off' }]} /><//></section>
     <section class="card col" style="gap:0"><h2 style="margin-bottom:8px">Daily goals</h2>
       <${Row} label="Water" hint="One glass is 250 ml.">${goal('waterGoal', 1, 'glasses', 1, 20)}<//><${Row} label="Sleep">${goal('sleepGoal', 0.5, 'hours', 4, 12)}<//><${Row} label="Steps">${goal('stepGoal', 500, 'steps', 500, 50000)}<//><${Row} label="Reading">${goal('readGoal', 5, 'pages', 5, 500)}<//><${Row} label="Focus">${goal('focusGoal', 25, 'minutes', 25, 600)}<//></section>
     <section class="card col" style="gap:0"><h2 style="margin-bottom:8px">Dates and times</h2>
